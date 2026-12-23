@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.blend1
+tools/blender/ph/
+tools/blender/items/
+tools/blender/r/
+tools/blender/plan.json
+tools/blender/__pycache__/

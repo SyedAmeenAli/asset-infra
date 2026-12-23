@@ -1,0 +1,19 @@
+<!--{"page":"bill","tone":"t-pink","color":"#C21C55","title":"The bill | Asset Infra, Hyderabad","description":"Change the size and finishes of a sample house and watch a full bill of quantities update, line by line."}-->
+<section class="ph ph-bill"><div class="wrap"><h1 data-hero>Priced before it is bought</h1><p class="lede">A bill of quantities, or BOQ, lists everything a building takes. Each line has a quantity, a rate and an amount.</p><p class="roll" aria-hidden="true" data-roll="1,16,85,140"></p><p class="note">The sample building on this site: parking plus five floors, 7,000 sq ft.</p></div></section>
+<section class="bill" id="bill"><div class="wrap">
+  <h2 data-wide>Change something</h2>
+  <div class="boq">
+    <form class="controls" id="controls" aria-label="Change the sample house">
+      <div class="field"><label for="area">Built-up area</label><output id="areaOut" for="area"></output><input id="area" type="range" min="1000" max="12000" step="100" value="2400"></div>
+      <div id="picks"></div>
+      <p class="note">Rates are examples to show how a bill works. Yours is written from your own drawings and the materials you select.</p>
+    </form>
+    <div class="sheet"><div class="sheet-head"><h3>Bill of quantities</h3><p id="sheetSub"></p></div><div id="trades"></div><dl class="totals" id="totals"></dl></div>
+  </div>
+</div></section>
+<section class="fee ink" id="fee"><div class="wrap">
+  <div class="fee-text"><h2 data-wide>Our fee can shrink to zero</h2><p class="lede">We charge a percentage for engineering and supervision. When materials come straight from the manufacturer, the discount goes to you, not to us. Enough discount cancels the fee.</p><label for="disc">Average manufacturer discount on materials</label><input id="disc" type="range" min="0" max="20" step="0.5" value="6"></div>
+  <div class="fee-fig" id="feeFig" aria-live="polite"></div>
+</div></section>
+<section class="pull"><div class="wrap"><blockquote><p data-light>Being a very fair person, he does not believe in taking kickbacks from the companies. We saved a lot of money in those purchases.</p><footer><strong>Dr. Vilayath</strong> Cardiologist, Apollo Hospital, Hyderabad</footer></blockquote></div></section>
+<a class="next n-yellow" href="accounts.html"><span>Next page</span><strong>Accounts</strong></a>

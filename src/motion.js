@@ -99,11 +99,12 @@ function hero() {
   gsap.fromTo(type, { yPercent: 115 }, { yPercent: 0, duration: 1.1, ease: 'power4.out', stagger: .09, delay: .2 });
   gsap.to($('.giant', box), { yPercent: 55, ease: 'none', scrollTrigger: { trigger: box, start: 'top top', end: 'bottom top', scrub: true } });
   gsap.to(pic, { scale: 1.07, transformOrigin: '60% 100%', ease: 'none', scrollTrigger: { trigger: box, start: 'top top', end: 'bottom top', scrub: true } });
-  if (matchMedia('(hover:hover)').matches) { const tx = gsap.quickTo($('.giant', box), 'x', { duration: .9, ease: 'power3.out' }), px = gsap.quickTo(img, 'x', { duration: .9, ease: 'power3.out' }); box.addEventListener('pointermove', e => { const k = e.clientX / innerWidth - .5; tx(k * 34); px(k * -12); }); gsap.set(img, { scale: 1.02, transformOrigin: '50% 100%' }); }
+  if (matchMedia('(hover:hover)').matches) { const tx = gsap.quickTo($('.giant', box), 'x', { duration: .9, ease: 'power3.out' }), px = gsap.quickTo(img, 'x', { duration: .9, ease: 'power3.out' }); box.addEventListener('pointermove', e => { const k = e.clientX / innerWidth - .5; tx(k * 34); px(k * -12); }); gsap.set([img, $('#heroFilm')].filter(Boolean), { scale: 1.02, transformOrigin: '50% 100%' }); }
   if (card && !small()) gsap.fromTo(card, { yPercent: 104 }, { yPercent: 0, duration: .9, ease: 'power4.out', delay: .9 });
   const cv = $('#heroFilm'); let seen = false; try { seen = sessionStorage.seen; sessionStorage.seen = 1; } catch (e) {}
   if (!cv || seen || scrollY > 80) { gsap.fromTo(pic, { yPercent: 9, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.1, ease: 'power4.out', delay: .25 }); return; }
-  const s = new Strip(cv, () => small() ? { fx: .5, fy: 1 } : { fx: .5, fy: 1 }), pick = []; for (let i = 0; i < COUNT; i += 4) pick.push(i); pick.push(COUNT - 1);
+  // the phone frames are a 7:9 cut centred on the building; a wider box needs the full frames to match the still
+  const wideBox = small() && cv.clientWidth / cv.clientHeight > 7 / 9, s = new Strip(cv, () => ({ fx: wideBox ? .595 : .5, fy: 1 })), pick = []; if (wideBox) s._d = 'assets/film/l/'; for (let i = 0; i < COUNT; i += 4) pick.push(i); pick.push(COUNT - 1);
   gsap.set(img, { opacity: 0 }); let done = false; const end = () => { if (done) return; done = true; gsap.to(img, { opacity: 1, duration: .35 }); gsap.to(cv, { opacity: 0, duration: .35, delay: .3 }); };
   const play = () => { if (done) return; const o = { f: 0 }; gsap.to(o, { f: COUNT - 1, duration: 3, ease: 'power1.inOut', onUpdate: () => s.draw(Math.round(o.f / 4) * 4), onComplete: end }); };
   const wait = Promise.all(pick.map(i => { const m = s.load(i); return m.complete ? 0 : new Promise(r => { m.addEventListener('load', r, { once: true }); m.addEventListener('error', r, { once: true }); }); }));

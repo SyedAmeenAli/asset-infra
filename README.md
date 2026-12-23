@@ -13,6 +13,7 @@ Edit the source, then run `npm install` once and `npm run build`. The build writ
 | To change | Edit |
 | --- | --- |
 | Text on a page | `src/pages/` (one file per page) |
+| Captions on the building film and the brick wall | `STAGES` and `TXT` in `src/motion.js` |
 | Menu, footer, photo credits | `src/layout.html` |
 | Rates, quantities, phone and email used by the bill and the message form | `src/data.js` |
 | Floor plan: walls, rooms, doors, furniture | `src/plan.js` |

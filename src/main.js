@@ -42,6 +42,22 @@ if ($('#trades')) (() => {
   $('#controls').addEventListener('submit', e => e.preventDefault()); draw();
 })();
 
+/* ---------- one line of the bill, taken apart ---------- */
+if ($('#lnAmt')) (() => {
+  const at = b => priceBill(2400, { brick: b }).trades[3].items[0], a = at(0); let was = a.amount;
+  $('#lineCount').textContent = TRADES.flatMap(t => t.items).length;
+  $('.swap').addEventListener('change', e => { const i = +e.target.value, n = at(i), o = at(1 - i), diff = Math.abs(n.amount - o.amount);
+    $('#lnWhat').textContent = n.d; $('#lnRate').textContent = '₹' + n.rate.toFixed(2); roll($('#lnAmt'), was, n.amount, inr, .7); was = n.amount;
+    $('#lnSay').textContent = n.amount < o.amount ? `That takes ${inr(diff)} off this line. You decide if it is worth it.` : `Clay costs ${inr(diff)} more on this line. You decide if it is worth it.`; });
+  $('#lnWhat').textContent = a.d; $('#lnQty').textContent = num(a.qty); $('#lnRate').textContent = '₹' + a.rate.toFixed(2); $('#lnAmt').textContent = inr(a.amount);
+
+  // the comparison uses the same 2,400 sq ft bill, so the figures always agree with it
+  const t = priceBill(2400).trades, steel = t[1].items[4].qty + t[2].items[1].qty, floor = t[5].items[0], marble = priceBill(2400, { floor: 3 }).trades[5].items[0];
+  const rows = [['Which brick?', '“Good quality.”', `${a.d}, ${num(a.qty)} of them`], ['How much steel?', '“It is included.”', `${num(steel)} kg, at ₹${t[2].items[1].rate} a kg`], ['What is on the floor?', '“Standard tiles.”', `Vitrified tile, ${num(floor.qty)} sq ft, at ₹${floor.rate}`], ['What if I want marble?', '“We will see.”', `${inr(marble.amount - floor.amount)} more, known before you decide`], ['Where did the money go?', '“On the house.”', 'Three sheets, every week']];
+  const cell = (tag, text) => { const e = document.createElement(tag); if (tag === 'th') e.scope = 'row'; e.textContent = text; return e; };
+  $('#ways').append(...rows.map(r => { const tr = document.createElement('tr'); tr.append(cell('th', r[0]), cell('td', r[1]), cell('td', r[2])); return tr; }));
+})();
+
 /* ---------- fee against manufacturer discount, on the real sheet's totals ---------- */
 if ($('#feeFig')) (() => {
   const spent = SHEET.material + SHEET.subs, fee = Math.round(spent * FEE), d = $('#disc');

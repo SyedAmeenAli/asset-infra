@@ -1,18 +1,43 @@
-<!--{"page":"bill","tone":"t-pink","color":"#C21C55","title":"The bill | Asset Infra, Hyderabad","description":"Change the size and finishes of a sample house and watch a full bill of quantities update, line by line."}-->
-<section class="ph ph-bill"><div class="wrap"><h1 data-hero>Priced before it is bought</h1><p class="lede">A bill of quantities, or BOQ, lists everything a building takes. Each line has a quantity, a rate and an amount.</p><p class="roll" aria-hidden="true" data-roll="1,16,85,140"></p><p class="note">The sample building on this site: parking plus five floors, 7,000 sq ft.</p></div></section>
+<!--{"page":"bill","tone":"t-pink","color":"#C21C55","title":"The bill of quantities | Asset Infra, Hyderabad","description":"What a bill of quantities is, how to read one line of it, and a working bill for a sample house that you can change yourself."}-->
+<section class="ph ph-bill"><div class="wrap"><h1 data-hero>Your house, written as a list</h1><p class="lede">That is all a bill of quantities, or BOQ, really is. Everything your house will be made of, how much of it, and what it costs. You agree to the list. Then we build the list.</p><p class="roll" aria-hidden="true" data-roll="1,16,85,140"></p><p class="note"><span id="lineCount">41</span> lines add up to this. It is the sample building on this site: parking plus five floors, 7,000 sq ft.</p></div></section>
+
+<section class="line" id="line"><div class="wrap">
+  <div class="line-head"><h2 data-wide>Read one line and you can read them all</h2><p class="lede">A BOQ sounds difficult until somebody shows you one line. Here is the line for the bricks in a 2,400 sq ft house.</p></div>
+  <dl class="parts">
+    <div><dt>What</dt><dd id="lnWhat">Red clay brick</dd><p>The exact thing, by name. If a quote only says “bricks”, somebody else will be choosing them.</p></div>
+    <div><dt>How many</dt><dd id="lnQty">29,760</dd><p>Measured from your drawings. All the walls, less the gaps for doors and windows.</p></div>
+    <div><dt>Price of one</dt><dd id="lnRate">₹9.50</dd><p>Shown to you before anything is ordered, next to the price of the other options.</p></div>
+    <div class="sum"><dt>Amount</dt><dd id="lnAmt">₹2,82,720</dd><p>How many, times the price of one. You can check us on your phone’s calculator.</p></div>
+  </dl>
+  <div class="swap"><div class="opts" role="radiogroup" aria-label="Choose the brick"><label><input type="radio" name="ln" value="0" checked><span>Red clay brick</span></label><label><input type="radio" name="ln" value="1"><span>Fly ash brick</span></label></div><p id="lnSay" aria-live="polite">Switch to fly ash and see what it does to the line.</p></div>
+</div></section>
+
+<section class="wallsec" id="wall" aria-label="How one wall becomes a quantity">
+  <div class="wall-pin"><div class="wrap">
+    <div class="wall-t"><h2 id="wTitle">Take one wall</h2><p class="lede" id="wText">Ten feet by ten feet, nine inches thick. How many bricks is that?</p><p class="wall-n"><strong id="wNum">0</strong><span id="wUnit">bricks</span></p></div>
+    <figure class="wall-f"><div class="wall-box"><canvas id="wallCanvas" role="img" aria-label="A wall made of 1,060 bricks, each one drawn"></canvas><span class="dim dim-w">10 ft</span><span class="dim dim-h">10 ft</span></div><figcaption>Each mark is one brick, front and back. A cubic metre of wall takes about 500.</figcaption></figure>
+  </div></div>
+</section>
+
+<section class="two-ways" id="compare"><div class="wrap">
+  <h2 data-wide>The same house, quoted two ways</h2>
+  <table><thead><tr><th scope="col">You ask</th><th scope="col">With one price per sq ft</th><th scope="col">With a bill of quantities</th></tr></thead><tbody id="ways"></tbody></table>
+</div></section>
+
 <section class="bill" id="bill"><div class="wrap">
-  <h2 data-wide>Change something</h2>
+  <div class="line-head"><h2 data-wide>Go on, change something</h2><p class="lede">This is a working bill. Make the house bigger. Swap the tile for marble. Every line recalculates in front of you, the way it should when you change your mind.</p></div>
   <div class="boq">
     <form class="controls" id="controls" aria-label="Change the sample house">
       <div class="field"><label for="area">Built-up area</label><output id="areaOut" for="area"></output><input id="area" type="range" min="1000" max="12000" step="100" value="2400"></div>
       <div id="picks"></div>
-      <p class="note">Rates are examples to show how a bill works. Yours is written from your own drawings and the materials you select.</p>
+      <p class="note">These rates are examples to show how a bill works. Yours is written from your own drawings and the materials you select.</p>
     </form>
     <div class="sheet"><div class="sheet-head"><h3>Bill of quantities</h3><p id="sheetSub"></p></div><div id="trades"></div><dl class="totals" id="totals"></dl></div>
   </div>
 </div></section>
+
 <section class="fee ink" id="fee"><div class="wrap">
-  <div class="fee-text"><h2 data-wide>Our fee can shrink to zero</h2><p class="lede">We charge a percentage for engineering and supervision. When materials come straight from the manufacturer, the discount goes to you, not to us. Enough discount cancels the fee.</p><label for="disc">Average manufacturer discount on materials</label><input id="disc" type="range" min="0" max="20" step="0.5" value="6"></div>
+  <div class="fee-text"><h2 data-wide>The better we buy, the less we cost</h2><p class="lede">We charge a percentage for supervision. The materials come straight from the manufacturers, and their discount goes to you. When the discount is big enough, our fee costs you nothing.</p><label for="disc">Average manufacturer discount on materials</label><input id="disc" type="range" min="0" max="20" step="0.5" value="6"></div>
   <div class="fee-fig" id="feeFig" aria-live="polite"></div>
 </div></section>
 <section class="pull"><div class="wrap"><blockquote><p data-light>Being a very fair person, he does not believe in taking kickbacks from the companies. We saved a lot of money in those purchases.</p><footer><strong>Dr. Vilayath</strong> Cardiologist, Apollo Hospital, Hyderabad</footer></blockquote></div></section>

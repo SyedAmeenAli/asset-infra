@@ -112,7 +112,7 @@ function hero() {
 }
 
 /* ---------- the build, driven by scrolling ---------- */
-const STAGES = [['First, a plan you agree to', 'We draw the architecture and the structure, then measure it and write the bill.', .05], ['Dig, then pour the footings', 'Excavation, steel and concrete go in below ground. We send it to you as it happens.', .2], ['Six slabs, one at a time', 'Steel is tied, then concrete is poured, floor after floor.', .36], ['Walls in the brick you picked', 'Clay or fly ash, you decide with the rates in front of you.', .5], ['Plaster, pipes and wiring', 'Water, drainage and electrical lines go in and the walls close over them.', .62], ['Your tiles, doors and windows', 'You select them, and the manufacturer’s discount is credited to you.', .77], ['Paint, and the keys', 'The site is cleaned and the house is handed over.', 1]];
+const STAGES = [['It starts as chalk', 'White lines on red soil. Your plan is drawn, counted and agreed before anyone digs.', .05], ['Then it gets buried', 'The whole house stands on this, so you see it on WhatsApp before the soil goes back.', .2], ['The bones go up', 'Tie the steel, pour the slab, climb. Six times over.', .36], ['Your brick, your call', 'Clay or fly ash, chosen with the price of both in front of you.', .5], ['What the walls hide', 'Pipes, wires and drains go in, then plaster closes over them.', .62], ['Now it looks like you', 'Your tiles, your doors, your windows. The discount is yours too.', .77], ['Paint, then the keys', 'The last line of the bill is filled in. You have read every one before it.', 1]];
 function film({ run, inr }) {
   const sec = $('#film'); if (!sec) return; const s = new Strip($('#film-canvas'), () => small() ? { fx: .5, fy: 1 } : { fx: .5, fy: 1 }), T = $('#filmTitle'), X = $('#filmText'), sum = $('#filmSum'), fill = $('.film-bar i'); let cur = 0;
   new IntersectionObserver(([e], o) => { if (e.isIntersecting) { s.size(); s.all(); s.draw(s.want); o.disconnect(); } }, { rootMargin: '150% 0px' }).observe(sec);
@@ -120,6 +120,34 @@ function film({ run, inr }) {
     if (n !== cur) { cur = n; if (still) { T.textContent = STAGES[n][0]; X.textContent = STAGES[n][1]; return; } gsap.killTweensOf([T, X]); gsap.timeline().to([T, X], { opacity: 0, y: -10, duration: .12 }).add(() => { T.textContent = STAGES[n][0]; X.textContent = STAGES[n][1]; }).fromTo([T, X], { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .35, ease: 'power3.out', stagger: .05 }); } };
   const o = { p: 0 }; if (still) { s.all(); set(1); return; }
   gsap.to(o, { p: 1, ease: 'none', onUpdate: () => set(o.p), scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: .35 } }); set(0);
+}
+
+/* 1000%: ten promises, each worth 100, stacked like slabs while the number climbs */
+function thousand() {
+  const sec = $('#thousand'); if (!sec) return; sec.classList.add('run');
+  const li = $$('#kList li'), num = $('#kNum'), T = $('#kTitle'), X = $('#kText'); let cur = -1;
+  const words = n => n > 10 ? ['That is 1000% work', 'Ten promises, each one kept in full. It is how we would want our own house built.'] : [$('b', li[n - 1]).textContent, $('p', li[n - 1]).textContent];
+  const show = n => { if (n === cur) return; const from = Math.max(0, Math.min(cur, 10)) * 100, to = Math.min(n, 10) * 100, first = cur < 0; cur = n;
+    li.forEach((e, i) => { e.classList.toggle('on', i < n); e.classList.toggle('now', i === n - 1); }); sec.classList.toggle('full', n > 10);
+    const [a, b] = words(n); if (first) num.textContent = to + '%'; else if (from !== to) roll(num, from, to, v => Math.round(v) + '%', .55);
+    T.textContent = a; X.textContent = b; gsap.fromTo([T, X], { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .4, ease: 'power3.out', stagger: .05, overwrite: true }); };
+  const o = { p: 0 }; gsap.to(o, { p: 1, ease: 'none', onUpdate: () => show(Math.min(11, Math.floor(o.p * 11.6) + 1)), scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: .2 } }); show(1);
+}
+
+/* bill page: a 10 ft wall, counted. 9.29 sq m x 0.229 m thick = 2.12 cu m, at about 500 bricks a cubic metre with mortar */
+function wall() {
+  const sec = $('#wall'); if (!sec) return; const N = 1060, COLS = 20, ROWS = 53, RATE = 9.5, c = $('#wallCanvas'), x = c.getContext('2d'), T = $('#wTitle'), X = $('#wText'), num = $('#wNum'), unit = $('#wUnit');
+  const tone = Array.from({ length: N }, (_, i) => { const r = Math.abs(Math.sin(i * 127.1 + 11.7) * 43758.5) % 1; return `hsl(${13 + r * 9} ${52 + r * 14}% ${40 + r * 17}%)`; }); let W, H, k = 0;
+  const draw = v => { k = v; x.clearRect(0, 0, W, H); const w = W / COLS, h = H / ROWS, g = Math.max(.6, h * .13);
+    for (let i = 0; i < Math.min(N, Math.ceil(v) + (v > 0 && v < N ? 26 : 0)); i++) { const r = i / COLS | 0, q = i % COLS, late = clamp((i - v) / 26), y = H - (r + 1) * h - late * late * H * .3, X0 = (r % 2 ? q - .5 : q) * w; x.globalAlpha = 1 - late; x.fillStyle = tone[i]; x.fillRect(X0 + g / 2, y + g / 2, w - g, h - g); if (r % 2 && q === 0) x.fillRect(W - w / 2 + g / 2, y + g / 2, w / 2, h - g); } x.globalAlpha = 1; };
+  const size = () => { const b = c.getBoundingClientRect(), q = Math.min(devicePixelRatio || 1, 2); W = c.width = Math.round(b.width * q); H = c.height = Math.round(b.height * q); draw(k); };
+  const TXT = [['Take one wall', 'Ten feet by ten feet, nine inches thick. How many bricks is that?'], ['Count it', 'Front, back and the mortar between. No guessing, no “should be enough”.'], ['Price it', 'At ₹9.50 a brick, that is the cost of this wall, before the sand, the cement and the mason.'], ['Now do the rest', 'Every wall, floor, pipe, wire and door in the house, counted the same way. That is a bill of quantities.']]; let cur = 0;
+  const set = p => { const n = p < .1 ? 0 : p < .58 ? 1 : p < .8 ? 2 : 3, b = Math.round(N * clamp((p - .1) / .46)); draw(N * clamp((p - .1) / .46));
+    if (n < 2) { num.textContent = b.toLocaleString('en-IN'); unit.textContent = 'bricks'; } else { num.textContent = '₹' + Math.round(N * RATE * clamp((p - .58) / .12)).toLocaleString('en-IN'); unit.textContent = 'of bricks'; }
+    if (n !== cur) { cur = n; T.textContent = TXT[n][0]; X.textContent = TXT[n][1]; if (!still) gsap.fromTo([T, X], { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: .4, ease: 'power3.out', stagger: .05, overwrite: true }); } };
+  addEventListener('resize', size);
+  if (still) { size(); set(1); return; }
+  sec.classList.add('run'); size(); const o = { p: 0 }; gsap.to(o, { p: 1, ease: 'none', onUpdate: () => set(o.p), scrollTrigger: { trigger: sec, start: 'top top', end: 'bottom bottom', scrub: .3 } }); set(0);
 }
 
 /* the services strip travels sideways on wide screens; on phones you swipe it */
@@ -147,10 +175,10 @@ function seat() { const f = () => $$('.hero-card').forEach(c => c.parentNode.sty
 export async function startMotion(data) {
   seat();
   pages(); smooth(); bar(); await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]); rollTotal();
-  if (still) { film(data); return; }
-  hero(); headings(); light(); film(data); stack(); reel(); shutters(); dusk(); foot();
+  if (still) { film(data); wall(); return; }
+  thousand(); wall(); hero(); headings(); light(); film(data); stack(); reel(); shutters(); dusk(); foot();
   const p = $('.ph-img img'); if (p) { gsap.fromTo('.ph-img', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'power4.inOut', delay: .1 }); gsap.fromTo(p, { scale: 1.2 }, { scale: 1.06, duration: 1.8, ease: 'power3.out', delay: .1 }); gsap.to(p, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.ph', start: 'top top', end: 'bottom top', scrub: true } }); }
   const a = $('.away-img img'); if (a) gsap.fromTo(a, { yPercent: -9 }, { yPercent: 9, ease: 'none', scrollTrigger: { trigger: '.away', start: 'top bottom', end: 'bottom top', scrub: true } });
-  $$('.means dl>div').forEach(d => gsap.fromTo(d, { '--ln': 0 }, { '--ln': 1, duration: 1, ease: 'power3.inOut', scrollTrigger: { trigger: d, start: 'top 85%', once: true } }));
+  $$('.means dl>div,.parts>div').forEach(d => gsap.fromTo(d, { '--ln': 0 }, { '--ln': 1, duration: 1, ease: 'power3.inOut', scrollTrigger: { trigger: d, start: 'top 85%', once: true } }));
   addEventListener('load', () => ScrollTrigger.refresh()); if (location.hash && $(location.hash)) setTimeout(() => $(location.hash).scrollIntoView(), 60);
 }
